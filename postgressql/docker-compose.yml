@@ -1,0 +1,17 @@
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    restart: always
+    env_file:
+      - postgres.env
+    ports:
+      - "5432:5432"
+    volumes:
+      # para persistir los datos de la base de datos
+      - postgres_data:/var/lib/postgresql
+      # para generar la base de datos al iniciar el contenedor
+      # - ./archivo.sql:/docker-entrypoint-initdb.d/data.sql
+
+volumes:
+  postgres_data:
