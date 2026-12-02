@@ -1,12 +1,12 @@
 services:
   mysql:
     container_name: mysql
-    image: mysql:latest
-    restart: always
+    image: mysql:8.4
+    restart: "no"
     env_file:
       - mysql.env
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       # para persistir los datos de la base de datos
       - mysql_data:/var/lib/mysql
